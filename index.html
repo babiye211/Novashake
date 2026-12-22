@@ -45,13 +45,52 @@
   .btn.send { background:var(--red); color:#fff; box-shadow:0 5px 0 #8f0f14; }
   .btn.close { background:#2a2a2a; color:#fff; }
   .err { color:#ff7b7b; font-size:.85rem; margin-top:8px; display:none; }
+  :root { --card:#fff; --brown:#7b4a24; }
+  html { scroll-behavior:smooth; }
+  body { background:#fbf3e4; color:#2b1a10; }
+  .logo { width:110px; height:110px; margin:0 auto 14px; border-radius:50%; background:var(--red); border:6px solid var(--gold); display:flex; align-items:center; justify-content:center; font-size:2.6rem; box-shadow:0 8px 0 #8f0f14; }
+  header h1 { color:var(--red); font-size:clamp(1.6rem,6vw,3rem); letter-spacing:2px; text-shadow:0 3px 0 #f0c9a0; }
+  header p { color:var(--brown); font-weight:800; }
+  nav { background:rgba(251,243,228,.95); }
+  nav a { color:#2b1a10; border-color:#e3cfae; }
+  nav a:hover, nav a:active { background:var(--brown); color:#fff; }
+  .card { background:#fff; border-color:#eadbc0; box-shadow:0 8px 0 #e3cfae,0 14px 24px rgba(90,50,20,.18); }
+  .card:hover, .card:active { background:var(--brown); color:#fff; border-color:var(--brown); box-shadow:0 14px 0 #53300f,0 24px 34px rgba(90,50,20,.35); }
+  .note, footer { background:#fff; color:var(--brown); }
+  #panel { color:#fff; }
+  #cartBar { color:#fff; }
+  .info { text-align:center; }
+  .info p { margin:8px 0; line-height:1.6; }
+  .info a { display:inline-block; margin:6px; padding:12px 18px; border-radius:30px; background:var(--brown); color:#fff; text-decoration:none; font-weight:700; }
+  #welcome { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:30px 16px; background:radial-gradient(circle at top,#fff 0%,#fbf3e4 70%); }
+  #welcome h1 { font-size:clamp(2.2rem,9vw,4.5rem); color:var(--red); letter-spacing:3px; text-shadow:0 4px 0 #f0c9a0; margin:10px 0; }
+  #welcome h2 { border:none; padding:0; font-size:clamp(1.1rem,4vw,1.8rem); color:var(--brown); margin-bottom:26px; }
+  #welcome .go { text-decoration:none; background:var(--red); color:#fff; font-weight:800; padding:16px 36px; border-radius:40px; box-shadow:0 6px 0 #8f0f14; font-size:1.1rem; }
+  .lang { position:fixed; top:10px; right:10px; z-index:40; display:flex; gap:6px; }
+  .lang button { border:2px solid var(--brown); background:#fff; color:var(--brown); font-weight:800; padding:6px 12px; border-radius:20px; cursor:pointer; }
+  .lang button.on { background:var(--brown); color:#fff; }
+  .map { display:inline-block; margin:6px; padding:12px 18px; border-radius:30px; background:var(--red); color:#fff; text-decoration:none; font-weight:700; }
+  #up { position:fixed; right:16px; bottom:80px; z-index:25; width:50px; height:50px; border:none; border-radius:50%; background:var(--brown); color:#fff; font-size:1.5rem; cursor:pointer; }
 </style>
 </head>
 <body>
 
-<header>
-  <h1>Novashake</h1>
-  <p>አይስክሬም፣ ሼክ እና ጁስ &middot; Juice and Ice Cream</p>
+<div class="lang">
+  <button id="btnAm" class="on" onclick="setLang('am')">አማ</button>
+  <button id="btnEn" onclick="setLang('en')">EN</button>
+</div>
+
+<div id="welcome">
+  <div class="logo">🥤🍦</div>
+  <h1 data-am="እንኳን ወደ ኖቫ ሼክ በደህና መጡ" data-en="WELCOME TO NOVASHAKE">እንኳን ወደ ኖቫ ሼክ በደህና መጡ</h1>
+  <h2>NOVASHAKE JUICE AND ICE CREAM</h2>
+  <a class="go" href="#menuTop" data-am="ሜኑ ይመልከቱ" data-en="View Menu">ሜኑ ይመልከቱ</a>
+</div>
+
+<header id="menuTop">
+  <div class="logo">🥤🍦</div>
+  <h1>NOVASHAKE JUICE AND ICE CREAM</h1>
+  <p>ENJOY FRESH · FAST DELIVERY · NOVASHAKE</p>
 </header>
 
 <nav>
@@ -64,6 +103,34 @@
 
 <div id="menu"></div>
 
+<section class="info">
+  <h2>💳 የክፍያ መንገድ / PAYMENT</h2>
+  <p>📱 Telebirr / ቴሌብር: 0911988885 (Yeabisra Beyene)</p>
+  <p>🏦 Commercial Bank of Ethiopia: 1000286383746 (Yeabisra Beyene)</p>
+</section>
+
+<section class="info">
+  <h2 data-am="🛵 የዴሊቨሪ አገልግሎት" data-en="🛵 DELIVERY SERVICE">🛵 የዴሊቨሪ አገልግሎት</h2>
+  <a href="tel:+251926069005">Hope Delivery · 0926069005</a>
+  <a href="tel:+251944114949">Yellow Delivery · 0944114949</a>
+  <a href="tel:+251916990099">Eyasu Delivery · 0916990099</a>
+</section>
+
+<section class="info">
+  <h2 data-am="📍 ቦታችን" data-en="📍 LOCATION">📍 ቦታችን</h2>
+  <p data-am="ኖቫ ሼክ፣ አቦስቶ፣ ሻሸመኔ፣ ከግሎባል ባንክ ፊት ለፊት" data-en="Novashake, Abosto, Shashemene, in front of Global Bank">ኖቫ ሼክ፣ አቦስቶ፣ ሻሸመኔ፣ ከግሎባል ባንክ ፊት ለፊት</p>
+  <a class="map" href="https://www.google.com/maps/search/?api=1&query=Novashake%2C+Abosto%2C+Shashemene%2C+in+front+of+Global+Bank" target="_blank" data-am="🗺 በካርታ ክፈት" data-en="🗺 Open in Maps">🗺 በካርታ ክፈት</a>
+</section>
+
+<section class="info">
+  <h2>FOLLOW US / CONTACT</h2>
+  <a href="tel:+251911988885">📞 +251911988885</a>
+  <a href="https://wa.me/251911988885" target="_blank">💬 WhatsApp</a>
+  <a href="https://www.tiktok.com/@novashakeshashe" target="_blank">🎵 TikTok</a>
+  <a href="https://www.instagram.com/novashakeshashe/" target="_blank">📸 Instagram</a>
+  <a href="https://t.me/Young_babi" target="_blank">✈️ Telegram</a>
+</section>
+
 <footer>
   ኖቫ ሼክ ጁስ እና አይስክሬም &middot; Novashake Juice and Ice Cream
 </footer>
@@ -73,6 +140,8 @@
   <span id="cartTotal">0 ETB</span>
   <span>ክፍያ / Checkout »</span>
 </div>
+
+<button id="up" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <div id="overlay">
   <div id="panel">
@@ -230,6 +299,12 @@ function sendOrder() {
   const msg = "🔔 አዲስ ትዕዛዝ / New order\n\n" + lines.join("\n") +
     `\n\n💰 Total: ${t.sum} ETB\n👤 Payer: ${name}\n📞 Phone: ${phone}\n📍 Address: ${address}\n\n📸 ደረሰኝ ከከፈሉ በኋላ ይላካል / Receipt photo to follow`;
   window.open("https://t.me/" + TELEGRAM_USERNAME + "?text=" + encodeURIComponent(msg), "_blank");
+}
+
+function setLang(l) {
+  document.querySelectorAll("[data-am]").forEach(el => { el.textContent = el.dataset[l]; });
+  document.getElementById("btnAm").classList.toggle("on", l === "am");
+  document.getElementById("btnEn").classList.toggle("on", l === "en");
 }
 
 function showErr(m) {
