@@ -5,77 +5,107 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Novashake Juice & Ice Cream</title>
 <style>
-  body { font-family: Arial, sans-serif; margin: 0; background: #fff7fb; color: #333; }
-  header { background: linear-gradient(90deg,#ff4fa3,#3aa8ff); color: #fff; padding: 16px; text-align: center; }
-  header h1 { margin: 0; font-size: 26px; }
-  .lang { margin-top: 8px; }
-  .lang button { padding: 6px 14px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
-  main { max-width: 700px; margin: auto; padding: 12px; }
-  h2 { color: #d6246e; border-bottom: 2px solid #ffd0e5; padding-bottom: 4px; }
-  .item { display: flex; align-items: center; justify-content: space-between; background: #fff; border-radius: 10px; padding: 10px; margin: 8px 0; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
-  .name { font-weight: bold; }
-  .price { color: #d6246e; font-size: 14px; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: linear-gradient(180deg,#fff0f8,#eaf6ff); color: #333; }
+  header { background: linear-gradient(90deg,#ff4fa3,#ff8a3d,#3aa8ff); color: #fff; padding: 14px; text-align: center; }
+  header h1 { margin: 0; font-size: 26px; text-shadow: 1px 1px 3px rgba(0,0,0,.3); }
+  header p { margin: 4px 0 0; font-size: 14px; }
+  .lang button { margin-top: 8px; padding: 6px 16px; border: none; border-radius: 20px; cursor: pointer; font-weight: bold; background: #fff; color: #d6246e; }
+  .banner { width: 100%; max-width: 700px; display: block; margin: 12px auto; border-radius: 14px; box-shadow: 0 3px 10px rgba(0,0,0,.2); }
+  main { max-width: 700px; margin: auto; padding: 8px 12px 20px; }
+  h2 { color: #d6246e; border-bottom: 3px dotted #ff8ac2; padding-bottom: 4px; }
+  .item { display: flex; align-items: center; justify-content: space-between; background: #fff; border-radius: 14px; padding: 10px 12px; margin: 8px 0; box-shadow: 0 2px 6px rgba(0,0,0,.12); border-left: 6px solid #ff4fa3; }
+  .name { font-weight: bold; font-size: 16px; }
+  .price { color: #e0701a; font-size: 14px; font-weight: bold; }
   .ctrl { display: flex; align-items: center; gap: 8px; }
-  .ctrl button { width: 30px; height: 30px; border: none; border-radius: 50%; background: #3aa8ff; color: #fff; font-size: 18px; cursor: pointer; }
-  select { padding: 4px; }
+  .ctrl button { width: 32px; height: 32px; border: none; border-radius: 50%; background: #3aa8ff; color: #fff; font-size: 20px; cursor: pointer; }
+  .ctrl span { min-width: 18px; text-align: center; font-weight: bold; }
+  select { padding: 4px; border-radius: 8px; }
+  .box { background: #fff; border-radius: 14px; padding: 12px; margin-top: 16px; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+  .box label { display: block; margin: 8px 0 4px; font-weight: bold; }
+  .box input, .box textarea { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; }
+  .mode { display: flex; gap: 8px; }
+  .mode button { flex: 1; padding: 10px; border: 2px solid #3aa8ff; background: #fff; color: #3aa8ff; border-radius: 10px; font-size: 15px; cursor: pointer; font-weight: bold; }
+  .mode button.on { background: #3aa8ff; color: #fff; }
   #cart { position: sticky; bottom: 0; background: #fff; border-top: 3px solid #ff4fa3; padding: 12px; text-align: center; }
-  #orderBtn { background: #0088cc; color: #fff; border: none; border-radius: 8px; padding: 12px 20px; font-size: 16px; cursor: pointer; }
-  footer { text-align: center; font-size: 13px; padding: 12px; color: #666; }
+  #total { font-weight: bold; font-size: 17px; margin-bottom: 6px; color: #d6246e; }
+  #orderBtn { background: linear-gradient(90deg,#0088cc,#00aaff); color: #fff; border: none; border-radius: 24px; padding: 12px 26px; font-size: 17px; cursor: pointer; font-weight: bold; }
+  footer { text-align: center; font-size: 13px; padding: 12px; color: #555; }
 </style>
 </head>
 <body>
 <header>
-  <h1>Novashake Juice & Ice Cream</h1>
+  <h1>🍓 Novashake Juice & Ice Cream 🍦</h1>
+  <p id="slogan"></p>
   <div class="lang"><button onclick="toggleLang()" id="langBtn">አማርኛ</button></div>
 </header>
-<main id="menu"></main>
+
+<img class="banner" src="novashake.jpg" alt="Novashake menu">
+
+<main>
+  <div id="menu"></div>
+
+  <div class="box">
+    <div class="mode">
+      <button id="modePick" onclick="setMode('pickup')" class="on"></button>
+      <button id="modeDel" onclick="setMode('delivery')"></button>
+    </div>
+    <label id="lName"></label><input id="cName">
+    <label id="lPhone"></label><input id="cPhone" type="tel">
+    <div id="addrBox" style="display:none">
+      <label id="lAddr"></label><textarea id="cAddr" rows="2"></textarea>
+    </div>
+  </div>
+</main>
+
 <div id="cart">
   <div id="total"></div>
   <button id="orderBtn" onclick="sendOrder()"></button>
 </div>
-<footer>CBE 1000286383746 | telebirr 0911-98-88-85</footer>
+<footer>🏦 CBE 1000286383746 | 📱 telebirr 0911-98-88-85 | 💖 Thank you!</footer>
 
 <script>
 const BOT = "Novashak_Juice_Bot";
 let lang = "en";
+let mode = "pickup";
 
 const T = {
-  en: { order: "Order on Telegram", total: "Total", empty: "Your cart is empty", med: "Medium", lar: "Large", etb: "ETB", hello: "Hello Novashake, I would like to order:" },
-  am: { order: "በቴሌግራም እዘዝ", total: "ጠቅላላ", empty: "ዕቃ አልመረጡም", med: "መካከለኛ", lar: "ትልቅ", etb: "ብር", hello: "ሰላም ኖቫሼክ፣ ማዘዝ እፈልጋለሁ:" }
+  en: { slogan: "Good Drinks, Brighter Days! 💖", order: "🛍️ Order on Telegram", total: "Total", empty: "Your cart is empty 🛒", med: "Medium", lar: "Large", etb: "ETB", hello: "Hello Novashake, I would like to order:", pick: "🏃 Pickup", del: "🛵 Delivery", name: "Your name", phone: "Phone number", addr: "Delivery address", needInfo: "Please enter your name and phone number", needAddr: "Please enter your delivery address", type: "Type", delivery: "Delivery", pickup: "Pickup", n: "Name", p: "Phone", a: "Address", delNote: "Delivery fee will be confirmed by the shop" },
+  am: { slogan: "መልካም መጠጥ ንጅት ቀናት! 💖", order: "🛍️ በቴሌግራም እዘዝ", total: "ጠቅላላ", empty: "ዕቃ አልመረጡም 🛒", med: "መካከለኛ", lar: "ትልቅ", etb: "ብር", hello: "ሰላም ኖቫሼክ፣ ማዘዝ እፈልጋለሁ:", pick: "🏃 እንደ እይውሰድ", del: "🛵 ዴሊቭሪ", name: "ስምዎ", phone: "ስልክ ቁጥር", addr: "የማድረሻ አድራሻ", needInfo: "እባክዎ ስምዎን እና ስልክ ቁጥርዎን ያስገቡ", needAddr: "እባክዎ የማድረሻ አድራሻ ያስገቡ", type: "አይነት", delivery: "ዴሊቭሪ", pickup: "እንደ እይውሰድ", n: "ስም", p: "ስልክ", a: "አድራሻ", delNote: "የዴሊቭሪ ክፍያው በባለቁያው ይረጃል" }
 };
 
 const sections = [
-  { id: "shakes", en: "Shakes", am: "ሼኮች", sized: true, items: [
-    { en: "Chocolate Shake", am: "ቸኮሌት ሼክ", m: 200, l: 250 },
-    { en: "Protein Shake", am: "ፕሮቲን ሼክ", m: 200, l: 250 },
-    { en: "Strawberry Shake", am: "ስትሮበሪ ሼክ", m: 250, l: 300 },
-    { en: "Milkshake", am: "ሚልክሼክ", m: 200, l: 250 },
-    { en: "Magnum", am: "ማግነም", m: 200, l: 250 },
-    { en: "Mango Shake", am: "ማንጎ ሼክ", m: 200, l: 250 },
-    { en: "Tropical Mix (Fasting Special)", am: "ትሮፒካል ሚክስ (የጾም ልዩ)", m: 200, l: 250 }
+  { id: "shakes", icon: "🥤", en: "Shakes", am: "ሼኮች", sized: true, items: [
+    { e: "🍫", en: "Chocolate Shake", am: "ቸኮሌት ሼክ", m: 200, l: 250 },
+    { e: "💪", en: "Protein Shake", am: "ፕሮቲን ሼክ", m: 200, l: 250 },
+    { e: "🍓", en: "Strawberry Shake", am: "ስትሮበሪ ሼክ", m: 250, l: 300 },
+    { e: "🥛", en: "Milkshake", am: "ሚልክሼክ", m: 200, l: 250 },
+    { e: "🍨", en: "Magnum", am: "ማግነም", m: 200, l: 250 },
+    { e: "🥭", en: "Mango Shake", am: "ማንጎ ሼክ", m: 200, l: 250 },
+    { e: "🍍", en: "Tropical Mix (Fasting Special)", am: "ትሮፒካል ሚክስ (የጾም ልዩ)", m: 200, l: 250 }
   ]},
-  { id: "ice", en: "Ice Cream (2 scoops with cup or cone, 200 ETB)", am: "አይስክሬም (ሁለት ስኩፕ በኩባያ ወይም በኮን፣ 200 ብር)", items: [
-    { en: "Strawberry", am: "ስትሮበሪ", p: 200 },
-    { en: "Oreo", am: "ኦሬዎ", p: 200 },
-    { en: "Passion Fruit", am: "ፓሽን ፍሩት", p: 200 },
-    { en: "Chocolate", am: "ቸኮሌት", p: 200 },
-    { en: "Lemon", am: "ሎሚ", p: 200 },
-    { en: "Vanilla", am: "ቫኒላ", p: 200 },
-    { en: "Special Mix", am: "ስፔሻል ሚክስ", p: 200 },
-    { en: "Ice Cream Combo (7 scoops)", am: "አይስክሬም ኮምቦ (7 ስኩፕ)", p: 500 }
+  { id: "ice", icon: "🍦", en: "Ice Cream (2 scoops, cup or cone)", am: "አይስክሬም (ሁለት ስኩፕ፣ በኩባያ ወይም በኮን)", items: [
+    { e: "🍓", en: "Strawberry", am: "ስትሮበሪ", p: 200 },
+    { e: "🍪", en: "Oreo", am: "ኦሬዎ", p: 200 },
+    { e: "🍈", en: "Passion Fruit", am: "ፓሽን ፍሩት", p: 200 },
+    { e: "🍫", en: "Chocolate", am: "ቸኮሌት", p: 200 },
+    { e: "🍋", en: "Lemon", am: "ሎሚ", p: 200 },
+    { e: "🍨", en: "Vanilla", am: "ቫኒላ", p: 200 },
+    { e: "✨", en: "Special Mix", am: "ስፔሻል ሚክስ", p: 200 },
+    { e: "🎉", en: "Ice Cream Combo (7 scoops)", am: "አይስክሬም ኮምቦ (7 ስኩፕ)", p: 500 }
   ]},
-  { id: "juice", en: "Normal Juice", am: "ተራ ጁስ", items: [
-    { en: "Special", am: "ስፔሻል", p: 200 },
-    { en: "Mango", am: "ማንጎ", p: 200 },
-    { en: "Papaya", am: "ፓፓያ", p: 200 },
-    { en: "Avocado", am: "አቮካዶ", p: 200 },
-    { en: "Spris", am: "ስፕሪስ", p: 200 }
+  { id: "juice", icon: "🧃", en: "Normal Juice", am: "ተራ ጁስ", items: [
+    { e: "🍹", en: "Special", am: "ስፔሻል", p: 200 },
+    { e: "🥭", en: "Mango", am: "ማንጎ", p: 200 },
+    { e: "🥭", en: "Papaya", am: "ፓፓያ", p: 200 },
+    { e: "🥑", en: "Avocado", am: "አቮካዶ", p: 200 },
+    { e: "🌈", en: "Spris", am: "ስፕሪስ", p: 200 }
   ]},
-  { id: "mojito", en: "Cold Drink Mojito", am: "ቀዝቃዛ ሞጂቶ", items: [
-    { en: "Strawberry Mojito", am: "ስትሮበሪ ሞጂቶ", p: 250 },
-    { en: "Watermelon Mojito", am: "ሀብሀብ ሞጂቶ", p: 250 },
-    { en: "Pineapple Mojito", am: "አናናስ ሞጂቶ", p: 250 },
-    { en: "Classic Lemon Mojito", am: "ክላሲክ ሎሚ ሞጂቶ", p: 250 }
+  { id: "mojito", icon: "🍋", en: "Cold Drink Mojito", am: "ቀዝቃዛ ሞጂቶ", items: [
+    { e: "🍓", en: "Strawberry Mojito", am: "ስትሮበሪ ሞጂቶ", p: 250 },
+    { e: "🍉", en: "Watermelon Mojito", am: "ሀብሀብ ሞጂቶ", p: 250 },
+    { e: "🍍", en: "Pineapple Mojito", am: "አናናስ ሞጂቶ", p: 250 },
+    { e: "🍋", en: "Classic Lemon Mojito", am: "ክላሲክ ሎሚ ሞጂቶ", p: 250 }
   ]}
 ];
 
@@ -85,13 +115,13 @@ function render() {
   const t = T[lang];
   let html = "";
   sections.forEach(s => {
-    html += `<h2>${s[lang]}</h2>`;
+    html += `<h2>${s.icon} ${s[lang]}</h2>`;
     s.items.forEach((it, i) => {
       const key = s.id + i;
       const price = s.sized ? `${it.m} / ${it.l} ${t.etb}` : `${it.p} ${t.etb}`;
       const sel = s.sized ? `<select id="size${key}" onchange="sizeChange('${key}')"><option value="m">${t.med}</option><option value="l">${t.lar}</option></select>` : "";
       const qty = (cart[key] && cart[key].qty) || 0;
-      html += `<div class="item"><div><div class="name">${it[lang]}</div><div class="price">${price}</div></div>
+      html += `<div class="item"><div><div class="name">${it.e} ${it[lang]}</div><div class="price">${price}</div></div>
         <div class="ctrl">${sel}<button onclick="change('${s.id}',${i},-1)">-</button><span id="q${key}">${qty}</span><button onclick="change('${s.id}',${i},1)">+</button></div></div>`;
     });
   });
@@ -100,8 +130,14 @@ function render() {
     const el = document.getElementById("size" + k);
     if (el) el.value = cart[k].size;
   });
+  document.getElementById("slogan").textContent = t.slogan;
   document.getElementById("orderBtn").textContent = t.order;
   document.getElementById("langBtn").textContent = lang === "en" ? "አማርኛ" : "English";
+  document.getElementById("modePick").textContent = t.pick;
+  document.getElementById("modeDel").textContent = t.del;
+  document.getElementById("lName").textContent = t.name;
+  document.getElementById("lPhone").textContent = t.phone;
+  document.getElementById("lAddr").textContent = t.addr;
   updateTotal();
 }
 
@@ -109,7 +145,6 @@ function find(sid, i) { return sections.find(s => s.id === sid).items[i]; }
 
 function change(sid, i, d) {
   const key = sid + i;
-  const s = sections.find(x => x.id === sid);
   if (!cart[key]) cart[key] = { sid, i, qty: 0, size: "m" };
   const sel = document.getElementById("size" + key);
   if (sel) cart[key].size = sel.value;
@@ -133,13 +168,25 @@ function updateTotal() {
   const t = T[lang];
   let total = 0;
   Object.values(cart).forEach(c => total += unitPrice(c) * c.qty);
-  document.getElementById("total").textContent = total ? `${t.total}: ${total} ${t.etb}` : t.empty;
+  document.getElementById("total").textContent = total ? `💰 ${t.total}: ${total} ${t.etb}` : t.empty;
+}
+
+function setMode(m) {
+  mode = m;
+  document.getElementById("modePick").classList.toggle("on", m === "pickup");
+  document.getElementById("modeDel").classList.toggle("on", m === "delivery");
+  document.getElementById("addrBox").style.display = m === "delivery" ? "block" : "none";
 }
 
 function sendOrder() {
   const t = T[lang];
   const lines = Object.values(cart);
   if (!lines.length) { alert(t.empty); return; }
+  const name = document.getElementById("cName").value.trim();
+  const phone = document.getElementById("cPhone").value.trim();
+  const addr = document.getElementById("cAddr").value.trim();
+  if (!name || !phone) { alert(t.needInfo); return; }
+  if (mode === "delivery" && !addr) { alert(t.needAddr); return; }
   let total = 0;
   let msg = t.hello + "\n";
   lines.forEach(c => {
@@ -150,7 +197,10 @@ function sendOrder() {
     total += p;
     msg += `- ${it[lang]}${size} x${c.qty} = ${p} ${t.etb}\n`;
   });
-  msg += `${t.total}: ${total} ${t.etb}`;
+  msg += `${t.total}: ${total} ${t.etb}\n`;
+  msg += `${t.type}: ${mode === "delivery" ? t.delivery : t.pickup}\n`;
+  msg += `${t.n}: ${name}\n${t.p}: ${phone}\n`;
+  if (mode === "delivery") msg += `${t.a}: ${addr}\n${t.delNote}`;
   window.open(`https://t.me/${BOT}?text=${encodeURIComponent(msg)}`, "_blank");
 }
 
