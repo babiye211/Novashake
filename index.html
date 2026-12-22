@@ -13,8 +13,13 @@
   .lang button { margin-top: 8px; padding: 6px 16px; border: none; border-radius: 20px; cursor: pointer; font-weight: bold; background: #fff; color: #d6246e; }
   .banner { width: 100%; max-width: 700px; display: block; margin: 12px auto; border-radius: 14px; box-shadow: 0 3px 10px rgba(0,0,0,.2); }
   main { max-width: 700px; margin: auto; padding: 8px 12px 20px; }
-  h2 { color: #d6246e; border-bottom: 3px dotted #ff8ac2; padding-bottom: 4px; }
-  .item { display: flex; align-items: center; justify-content: space-between; background: #fff; border-radius: 14px; padding: 10px 12px; margin: 8px 0; box-shadow: 0 2px 6px rgba(0,0,0,.12); border-left: 6px solid #ff4fa3; }
+  .sec { margin: 10px 0; }
+  .sec-head { width: 100%; text-align: left; background: #fff; border: none; border-left: 6px solid #ff4fa3; border-radius: 14px; padding: 14px; font-size: 18px; font-weight: bold; color: #d6246e; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.12); display: flex; justify-content: space-between; }
+  .sec-body { display: none; padding-top: 4px; }
+  .sec.open .sec-body { display: block; }
+  .sec.open .arrow { transform: rotate(180deg); }
+  .arrow { transition: transform .2s; }
+  .item { display: flex; align-items: center; justify-content: space-between; background: #fff; border-radius: 14px; padding: 10px 12px; margin: 8px 0; box-shadow: 0 2px 6px rgba(0,0,0,.12); border-left: 6px solid #3aa8ff; }
   .name { font-weight: bold; font-size: 16px; }
   .price { color: #e0701a; font-size: 14px; font-weight: bold; }
   .ctrl { display: flex; align-items: center; gap: 8px; }
@@ -22,11 +27,13 @@
   .ctrl span { min-width: 18px; text-align: center; font-weight: bold; }
   select { padding: 4px; border-radius: 8px; }
   .box { background: #fff; border-radius: 14px; padding: 12px; margin-top: 16px; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+  .box h3 { margin: 0 0 6px; color: #d6246e; }
   .box label { display: block; margin: 8px 0 4px; font-weight: bold; }
   .box input, .box textarea { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; }
   .mode { display: flex; gap: 8px; }
   .mode button { flex: 1; padding: 10px; border: 2px solid #3aa8ff; background: #fff; color: #3aa8ff; border-radius: 10px; font-size: 15px; cursor: pointer; font-weight: bold; }
   .mode button.on { background: #3aa8ff; color: #fff; }
+  .payinfo { background: #fff7e6; border-radius: 10px; padding: 10px; margin-top: 8px; font-size: 15px; line-height: 1.6; }
   #cart { position: sticky; bottom: 0; background: #fff; border-top: 3px solid #ff4fa3; padding: 12px; text-align: center; }
   #total { font-weight: bold; font-size: 17px; margin-bottom: 6px; color: #d6246e; }
   #orderBtn { background: linear-gradient(90deg,#0088cc,#00aaff); color: #fff; border: none; border-radius: 24px; padding: 12px 26px; font-size: 17px; cursor: pointer; font-weight: bold; }
@@ -40,12 +47,13 @@
   <div class="lang"><button onclick="toggleLang()" id="langBtn">አማርኛ</button></div>
 </header>
 
-<img class="banner" src="novashake.jpg" alt="Novashake menu">
+<img class="banner" src="novashake.png" alt="Novashake menu">
 
 <main>
   <div id="menu"></div>
 
   <div class="box">
+    <h3 id="hOrder"></h3>
     <div class="mode">
       <button id="modePick" onclick="setMode('pickup')" class="on"></button>
       <button id="modeDel" onclick="setMode('delivery')"></button>
@@ -56,22 +64,36 @@
       <label id="lAddr"></label><textarea id="cAddr" rows="2"></textarea>
     </div>
   </div>
+
+  <div class="box">
+    <h3 id="hPay"></h3>
+    <div class="mode">
+      <button id="payCbe" onclick="setPay('cbe')" class="on">🏦 CBE</button>
+      <button id="payTele" onclick="setPay('telebirr')">📱 telebirr</button>
+    </div>
+    <div class="payinfo" id="payInfo"></div>
+  </div>
 </main>
 
 <div id="cart">
   <div id="total"></div>
   <button id="orderBtn" onclick="sendOrder()"></button>
 </div>
-<footer>🏦 CBE 1000286383746 | 📱 telebirr 0911-98-88-85 | 💖 Thank you!</footer>
+<footer>💖 Thank you!</footer>
 
 <script>
 const BOT = "Novashak_Juice_Bot";
+const CBE = "1000286383746";
+const TELE = "0911-98-88-85";
+const OWNER = "Yeabsira Beyene";
 let lang = "en";
 let mode = "pickup";
+let pay = "cbe";
+const openSec = {};
 
 const T = {
-  en: { slogan: "Good Drinks, Brighter Days! 💖", order: "🛍️ Order on Telegram", total: "Total", empty: "Your cart is empty 🛒", med: "Medium", lar: "Large", etb: "ETB", hello: "Hello Novashake, I would like to order:", pick: "🏃 Pickup", del: "🛵 Delivery", name: "Your name", phone: "Phone number", addr: "Delivery address", needInfo: "Please enter your name and phone number", needAddr: "Please enter your delivery address", type: "Type", delivery: "Delivery", pickup: "Pickup", n: "Name", p: "Phone", a: "Address", delNote: "Delivery fee will be confirmed by the shop" },
-  am: { slogan: "መልካም መጠጥ ንጅት ቀናት! 💖", order: "🛍️ በቴሌግራም እዘዝ", total: "ጠቅላላ", empty: "ዕቃ አልመረጡም 🛒", med: "መካከለኛ", lar: "ትልቅ", etb: "ብር", hello: "ሰላም ኖቫሼክ፣ ማዘዝ እፈልጋለሁ:", pick: "🏃 እንደ እይውሰድ", del: "🛵 ዴሊቭሪ", name: "ስምዎ", phone: "ስልክ ቁጥር", addr: "የማድረሻ አድራሻ", needInfo: "እባክዎ ስምዎን እና ስልክ ቁጥርዎን ያስገቡ", needAddr: "እባክዎ የማድረሻ አድራሻ ያስገቡ", type: "አይነት", delivery: "ዴሊቭሪ", pickup: "እንደ እይውሰድ", n: "ስም", p: "ስልክ", a: "አድራሻ", delNote: "የዴሊቭሪ ክፍያው በባለቁያው ይረጃል" }
+  en: { slogan: "Good Drinks, Brighter Days! 💖", order: "🛍️ Order on Telegram", total: "Total", empty: "Your cart is empty 🛒", med: "Medium", lar: "Large", etb: "ETB", hello: "Hello Novashake, I would like to order:", pick: "🏃 I will pick it up", del: "🛵 Delivery", hOrder: "📋 Your details", hPay: "💳 Payment method", name: "Your name", phone: "Phone number", addr: "Delivery address", needInfo: "Please enter your name and phone number", needAddr: "Please enter your delivery address", type: "Type", delivery: "Delivery", pickup: "Pickup", n: "Name", p: "Phone", a: "Address", delNote: "Delivery fee will be confirmed by the shop", payLabel: "Payment", cbeName: "CBE bank account", teleName: "telebirr", payNote: "Please pay, then send the order and your payment screenshot in Telegram.", accNo: "Account number", phoneNo: "Phone number", ownerLbl: "Account name" },
+  am: { slogan: "መልካም መጠጥ ንጅት ቀናት! 💖", order: "🛍️ በቴሌግራም እዘዝ", total: "ጠቅላላ", empty: "ዕቃ አልመረጡም 🛒", med: "መካከለኛ", lar: "ትልቅ", etb: "ብር", hello: "ሰላም ኖቫሼክ፣ ማዘዝ እፈልጋለሁ:", pick: "🏃 እኝ እወስዳለሁ", del: "🛵 ዴሊቭሪ", hOrder: "📋 የእርስዎ ዝርዝሮች", hPay: "💳 የክፍያ መንገድ", name: "ስምዎ", phone: "ስልክ ቁጥር", addr: "የማድረሻ አድራሻ", needInfo: "እባክዎ ስምዎን እና ስልክ ቁጥርዎን ያስገቡ", needAddr: "እባክዎ የማድረሻ አድራሻ ያስገቡ", type: "አይነት", delivery: "ዴሊቭሪ", pickup: "እንደ እወስዳለሁ", n: "ስም", p: "ስልክ", a: "አድራሻ", delNote: "የዴሊቭሪ ክፍያው በባለቁያው ይረጃል", payLabel: "ክፍያ", cbeName: "የቢኢኢ ባንክ ትርፍ", teleName: "ቴሌብር", payNote: "እባክዎ ይከፍሉ፣ ከዚያ ትዕዛዙን እና የክፍያ ስከሪንሾት በቴሌግራም ይልኩ።", accNo: "የትርፍ ቁጥር", phoneNo: "ስልክ ቁጥር" }
 };
 
 const sections = [
@@ -115,7 +137,7 @@ function render() {
   const t = T[lang];
   let html = "";
   sections.forEach(s => {
-    html += `<h2>${s.icon} ${s[lang]}</h2>`;
+    html += `<div class="sec ${openSec[s.id] ? 'open' : ''}"><button class="sec-head" onclick="toggleSec('${s.id}')"><span>${s.icon} ${s[lang]}</span><span class="arrow">▾</span></button><div class="sec-body">`;
     s.items.forEach((it, i) => {
       const key = s.id + i;
       const price = s.sized ? `${it.m} / ${it.l} ${t.etb}` : `${it.p} ${t.etb}`;
@@ -124,6 +146,7 @@ function render() {
       html += `<div class="item"><div><div class="name">${it.e} ${it[lang]}</div><div class="price">${price}</div></div>
         <div class="ctrl">${sel}<button onclick="change('${s.id}',${i},-1)">-</button><span id="q${key}">${qty}</span><button onclick="change('${s.id}',${i},1)">+</button></div></div>`;
     });
+    html += `</div></div>`;
   });
   document.getElementById("menu").innerHTML = html;
   Object.keys(cart).forEach(k => {
@@ -135,10 +158,20 @@ function render() {
   document.getElementById("langBtn").textContent = lang === "en" ? "አማርኛ" : "English";
   document.getElementById("modePick").textContent = t.pick;
   document.getElementById("modeDel").textContent = t.del;
+  document.getElementById("hOrder").textContent = t.hOrder;
+  document.getElementById("hPay").textContent = t.hPay;
   document.getElementById("lName").textContent = t.name;
   document.getElementById("lPhone").textContent = t.phone;
   document.getElementById("lAddr").textContent = t.addr;
+  document.getElementById("payCbe").textContent = "🏦 " + t.cbeName;
+  document.getElementById("payTele").textContent = "📱 " + t.teleName;
+  renderPay();
   updateTotal();
+}
+
+function toggleSec(id) {
+  openSec[id] = !openSec[id];
+  render();
 }
 
 function find(sid, i) { return sections.find(s => s.id === sid).items[i]; }
@@ -178,6 +211,19 @@ function setMode(m) {
   document.getElementById("addrBox").style.display = m === "delivery" ? "block" : "none";
 }
 
+function setPay(p) {
+  pay = p;
+  document.getElementById("payCbe").classList.toggle("on", p === "cbe");
+  document.getElementById("payTele").classList.toggle("on", p === "telebirr");
+  renderPay();
+}
+
+function renderPay() {
+  const t = T[lang];
+  const info = pay === "cbe" ? `🏦 ${t.cbeName}<br>${t.ownerLbl}: <b>${OWNER}</b><br>${t.accNo}: <b>${CBE}</b>` : `📱 ${t.teleName}<br>${t.ownerLbl}: <b>${OWNER}</b><br>${t.phoneNo}: <b>${TELE}</b>`;
+  document.getElementById("payInfo").innerHTML = info + `<br><small>${t.payNote}</small>`;
+}
+
 function sendOrder() {
   const t = T[lang];
   const lines = Object.values(cart);
@@ -200,7 +246,8 @@ function sendOrder() {
   msg += `${t.total}: ${total} ${t.etb}\n`;
   msg += `${t.type}: ${mode === "delivery" ? t.delivery : t.pickup}\n`;
   msg += `${t.n}: ${name}\n${t.p}: ${phone}\n`;
-  if (mode === "delivery") msg += `${t.a}: ${addr}\n${t.delNote}`;
+  if (mode === "delivery") msg += `${t.a}: ${addr}\n${t.delNote}\n`;
+  msg += `${t.payLabel}: ${pay === "cbe" ? t.cbeName : t.teleName}`;
   window.open(`https://t.me/${BOT}?text=${encodeURIComponent(msg)}`, "_blank");
 }
 
